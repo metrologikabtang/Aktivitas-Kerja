@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Input Aktivitas Bidang Kemetrologian</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="https://drive.google.com/thumbnail?id=1hpxQcIckwfeeBg-PiMN6n2WGsd1Vf2vS&sz=w64" />
+  <link rel="shortcut icon" href="https://drive.google.com/thumbnail?id=1hpxQcIckwfeeBg-PiMN6n2WGsd1Vf2vS&sz=w64" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#0B0F19',
+            cardDark: '#111827',
+            cardElevated: '#1E293B',
+            borderDark: '#1F2937',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #F8FAFC;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --selection-bg: rgba(2, 132, 199, 0.2);
+      --selection-text: #0369A1;
+    }
+
+    html.dark {
+      --bg-base: #0B0F19;
+      --bg-header: rgba(11, 15, 25, 0.92);
+      --bg-card: #111827;
+      --bg-elevated: #1E293B;
+      --border-subtle: #1F2937;
+      --border-strong: #334155;
+      --text-primary: #F3F4F6;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --selection-bg: rgba(6, 182, 212, 0.3);
+      --selection-text: #A5F3FC;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    ::selection { background-color: var(--selection-bg); color: var(--selection-text); }
+    .theme-header { background-color: var(--bg-header); border-color: var(--border-subtle); }
+    .theme-card { background-color: var(--bg-card); border-color: var(--border-subtle); }
+    .theme-elevated { background-color: var(--bg-elevated); border-color: var(--border-strong); }
+    .theme-text-primary { color: var(--text-primary); }
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-text-muted { color: var(--text-muted); }
+
+    .req { color: #DC2626; }
+    html.dark .req { color: #F87171; }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1px solid #CBD5E1 !important;
+      caret-color: #0284C7;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder, textarea::placeholder { color: #64748B !important; opacity: 1; }
+    select option { background-color: #FFFFFF; color: #0F172A; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #0284C7 !important;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+    }
+
+    input[readonly]#kegiatanTelahDilakukan {
+      background-color: #E0F2FE !important;
+      border-color: #0284C7 !important;
+      color: #0369A1 !important;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    html.dark select,
+    html.dark textarea {
+      background-color: #1E293B !important;
+      color: #F8FAFC !important;
+      border-color: #475569 !important;
+      caret-color: #22D3EE;
+    }
+
+    html.dark input::placeholder, html.dark textarea::placeholder { color: #94A3B8 !important; }
+    html.dark select option { background-color: #1E293B; color: #F8FAFC; }
+
+    html.dark input:focus, html.dark select:focus, html.dark textarea:focus {
+      border-color: #06B6D4 !important;
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.22);
+    }
+
+    html.dark input[readonly]#kegiatanTelahDilakukan {
+      background-color: rgba(6, 182, 212, 0.16) !important;
+      border-color: #22D3EE !important;
+      color: #67E8F9 !important;
+      font-weight: 700;
+    }
+
+    input[type="file"] { padding: 8px 10px; font-size: 13px; }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    html.dark .radio-option { background-color: rgba(15, 23, 42, 0.45); }
+    .radio-option:hover { border-color: #06B6D4; }
+
+    .radio-option input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #06B6D4;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+  <header class="sticky top-0 z-30 backdrop-blur-md theme-header border-b">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+          <img src="https://drive.google.com/thumbnail?id=1hpxQcIckwfeeBg-PiMN6n2WGsd1Vf2vS&sz=w256"
+               alt="Logo Instansi"
+               referrerpolicy="no-referrer"
+               onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+               class="w-full h-full object-contain bg-white" />
+          <i id="logoFallback" data-lucide="shield-check" class="hidden w-6 h-6 text-amber-500"></i>
+        </div>
+        <div class="uppercase leading-snug space-y-0.5">
+          <p class="text-xs font-extrabold text-amber-600 dark:text-amber-400">BIDANG KEMETROLOGIAN</p>
+          <p class="text-[11px] font-bold theme-text-primary">DINAS PERINDUSTRIAN DAN PERDAGANGAN</p>
+          <p class="text-[10.5px] font-semibold theme-text-muted">PEMERINTAH KABUPATEN TANGERANG</p>
+        </div>
+      </div>
+
+      <button id="btnThemeToggle"
+              type="button"
+              onclick="toggleTheme()"
+              title="Ganti Tema Light / Dark"
+              class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold theme-elevated theme-text-primary border transition hover:border-cyan-500/60">
+        <i id="themeIcon" data-lucide="moon" class="w-4 h-4 text-slate-700 dark:text-amber-400"></i>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6">
+    <div class="theme-card border rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600"></div>
+
+      <div class="flex items-start gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0 mt-0.5">
+          <i data-lucide="clipboard-check" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight theme-text-primary">Form Input Aktivitas Bidang Kemetrologian</h1>
+          <p class="text-xs theme-text-muted mt-0.5">Pencatatan Tahapan Peneraan, SPT &amp; SKHP</p>
+        </div>
+      </div>
+
+      <form id="serviceForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+
+        <div class="space-y-1.5">
+          <label class="block text-sm font-semibold theme-text-secondary">Nama Petugas <span class="req">*</span></label>
+          <select id="namaPetugas" required>
+            <option value="">Memuat daftar petugas...</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-sm font-semibold theme-text-secondary">Kegiatan yang dilakukan <span class="req">*</span></label>
+          <select id="kegiatanDilakukan" onchange="aturCabangUtama()" required>
+            <option value="">-- Pilih Kegiatan --</option>
+            <option value="Pelayanan Tera dan Tera Ulang (Penerbitan SPT s.d. Penyerahan SKHP)">Pelayanan Tera dan Tera Ulang (Penerbitan SPT s.d. Penyerahan SKHP)</option>
+            <option value="Kegiatan Lainnya / Non-Order">Kegiatan Lainnya / Non-Order</option>
+          </select>
+        </div>
+
+        <!-- CABANG NON-ORDER -->
+        <div id="blokNonOrder" class="hidden space-y-4">
+          <div class="rounded-2xl theme-elevated/60 border p-5 space-y-4">
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Kegiatan Lain</p>
+              <p class="text-xs theme-text-muted">Bisa diisi Kegiatan Apel, Rapat, Helper, Teknis Penera, Cek Suhu Lab dst</p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold theme-text-secondary">Jenis Kegiatan <span class="req">*</span></label>
+              <div class="space-y-2" id="jenisKegiatanGroup" onchange="aturJenisKegiatanNonOrder()">
+                <label class="radio-option"><input type="radio" name="jenisKegiatanRadio" value="Mengikuti Apel Pagi"><span>Mengikuti Apel Pagi</span></label>
+                <label class="radio-option"><input type="radio" name="jenisKegiatanRadio" value="Membantu Kegiatan Teknis Peneraan"><span>Membantu Kegiatan Teknis Peneraan</span></label>
+                <label class="radio-option"><input type="radio" name="jenisKegiatanRadio" value="Mengikuti Rapat"><span>Mengikuti Rapat</span></label>
+                <label class="radio-option"><input type="radio" name="jenisKegiatanRadio" value="Mengecek Suhu Laboratorium Alat Standar"><span>Mengecek Suhu Laboratorium Alat Standar</span></label>
+                <label class="radio-option"><input type="radio" name="jenisKegiatanRadio" value="Mengikuti Sidang Pasar"><span>Mengikuti Sidang Pasar</span></label>
+                <label class="radio-option"><input type="radio" name="jenisKegiatanRadio" value="__OTHER__" id="radioJenisOther"><span>Other:</span></label>
+              </div>
+              <div id="wrapJenisKegiatanOther" class="hidden pt-1">
+                <input type="text" id="jenisKegiatanOther" placeholder="Tuliskan jenis kegiatan lainnya...">
+              </div>
+            </div>
+
+            <div id="blokSuhuLab" class="hidden rounded-xl theme-card border p-4 space-y-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Data Suhu &amp; Kelembaban Laboratorium</p>
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Laboratorium Alat Standar <span class="req">*</span></label>
+                <select id="labStandar">
+                  <option value="">-- Pilih Laboratorium --</option>
+                  <option value="Lab. Massa">Lab. Massa</option>
+                  <option value="Lab UAPV">Lab UAPV</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-sm font-semibold theme-text-secondary">Suhu <span class="req">*</span></label>
+                  <input type="number" step="any" id="suhuLab" placeholder="Contoh: 23.5">
+                  <p class="text-xs theme-text-muted">isi dengan nilainya, angka nya saja</p>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-sm font-semibold theme-text-secondary">Kelembaban <span class="req">*</span></label>
+                  <input type="number" step="any" id="kelembabanLab" placeholder="Contoh: 55">
+                  <p class="text-xs theme-text-muted">isi dengan nilainya, angka nya saja</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl theme-elevated/60 border p-5 space-y-3">
+            <div>
+              <p class="text-sm font-bold theme-text-primary">Lokasi atau Detil Kegiatan</p>
+              <p class="text-xs theme-text-muted mt-0.5">Diisi Kegiatan Rapat, Lokasi/ Perusahaan Peneraan &amp; Lokasi Pasar</p>
+            </div>
+            <div class="space-y-1.5 pt-1">
+              <label class="block text-sm font-semibold theme-text-secondary">Nama Kegiatan dan atau Lokasi Kegiatan <span class="req">*</span></label>
+              <input type="text" id="lokasiNonOrder" placeholder="contoh : Peneraan pada PT. A, Sidang Pasar Ceplak atau Rapat Koordinasi di Bappeda">
+            </div>
+          </div>
+
+          <div class="rounded-2xl theme-elevated/60 border p-5 space-y-3">
+            <div>
+              <p class="text-sm font-bold theme-text-primary">Waktu Kegiatan</p>
+              <p class="text-xs theme-text-muted mt-0.5">Diisi Waktu dilakukannya kegiatan</p>
+            </div>
+            <div class="space-y-1.5 pt-1">
+              <label class="block text-sm font-semibold theme-text-secondary">Waktu Dilakukannya Kegiatan <span class="req">*</span></label>
+              <input type="date" id="waktuDilakukannyaKegiatan">
+            </div>
+          </div>
+        </div>
+
+        <!-- CABANG UTAMA PELAYANAN TERA / TERA ULANG -->
+        <div id="blokPelayananTera" class="hidden space-y-5">
+          <div class="space-y-1.5">
+            <label class="block text-sm font-semibold theme-text-secondary">Jenis Order <span class="req">*</span></label>
+            <select id="jenisOrder" onchange="aturCabangJenisOrder()">
+              <option value="">-- Pilih Jenis Order --</option>
+              <option value="Order baru (Penerbitan SPT)">Order baru (Penerbitan SPT)</option>
+              <option value="Order Lama (Aktivitas Lanjutan)">Order Lama (Aktivitas Lanjutan)</option>
+              <option value="Pengiriman SKHP (Selesai)">Pengiriman SKHP (Selesai)</option>
+            </select>
+          </div>
+
+          <!-- CABANG ORDER BARU (PENERBITAN SPT) -->
+          <div id="blokSptYa" class="hidden rounded-2xl theme-elevated/60 border p-5 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Order Baru (Penerbitan SPT)</p>
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold theme-text-secondary">Nama Pelaku Usaha / Pemilik UTTP <span class="req">*</span></label>
+              <div id="wrapMasterPerusahaan">
+                <input type="text" id="namaPelakuUsahaMaster" list="listPerusahaan" placeholder="Ketik sebagian nama perusahaan..." autocomplete="off">
+                <datalist id="listPerusahaan"></datalist>
+                <p id="infoPerusahaan" class="text-xs theme-text-muted mt-1">Memuat master perusahaan...</p>
+              </div>
+              <div id="wrapManualPerusahaan" class="hidden space-y-2">
+                <input type="text" id="namaPelakuUsahaManual" placeholder="Ketik nama perusahaan baru secara lengkap..." autocomplete="off">
+                <label class="inline-flex items-center gap-2 text-xs theme-text-secondary cursor-pointer">
+                  <input type="checkbox" id="simpanKeMaster" checked class="w-4 h-4 accent-cyan-500 rounded">
+                  <span>Simpan otomatis ke sheet <strong class="theme-text-primary">Master_Perusahaan</strong> (jika belum ada)</span>
+                </label>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs theme-text-secondary cursor-pointer pt-1">
+                <input type="checkbox" id="togglePerusahaanBaru" onchange="aturModePerusahaan()" class="w-4 h-4 accent-cyan-500 rounded">
+                <span>Perusahaan baru (tidak ada di daftar master — input manual)</span>
+              </label>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-sm font-semibold theme-text-secondary">Alamat / Lokasi Kegiatan (Otomatis Terisi)</label>
+              <textarea id="alamatPelakuUsaha" rows="2" placeholder="Otomatis terisi alamat saat nama perusahaan dipilih (tetap bisa diedit)"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">No. Order <span class="req">*</span></label>
+                <input type="number" id="noOrder" placeholder="Contoh: 58">
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Tanggal Peneraan <span class="req">*</span></label>
+                <input type="date" id="tanggalPeneraan">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Nama Penera <span class="req">*</span></label>
+                <select id="namaPenera">
+                  <option value="">Memuat daftar penera...</option>
+                </select>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Jam Peng-SPT-an (Opsional)</label>
+                <input type="time" id="jamPengSptAn">
+              </div>
+            </div>
+          </div>
+
+          <!-- CABANG ORDER LAMA / PENGIRIMAN SKHP -->
+          <div id="blokSptTidak" class="hidden space-y-4">
+            <div id="blokTahapanAkhir" class="hidden rounded-2xl theme-elevated/60 border p-5 space-y-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Pengiriman SKHP (Selesai)</p>
+              <div class="space-y-1.5">
+                <label id="labelOrderAkhir" class="block text-sm font-semibold theme-text-secondary">
+                  Nomor Order <span class="req">*</span>
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="nomorOrderAkhir" list="listOrderAkhir" placeholder="Pilih atau ketik Nomor Order..." autocomplete="off" class="flex-1">
+                  <button type="button"
+                          onclick="refreshOrderData(true)"
+                          title="Tarik ulang daftar Nomor Order terbaru"
+                          class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold theme-card theme-text-primary border border-slate-300 dark:border-slate-600 hover:border-cyan-500 transition">
+                    <i data-lucide="refresh-cw" class="w-4 h-4 text-cyan-600 dark:text-cyan-400"></i>
+                    <span>Refresh</span>
+                  </button>
+                </div>
+                <datalist id="listOrderAkhir"></datalist>
+                <p id="infoOrderAkhir" class="text-xs theme-text-muted mt-1">Memuat daftar order tahapan akhir...</p>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Status (Otomatis)</label>
+                <input type="text" id="statusTahapanAkhir" value="Pengiriman / Pengambilan SKHP" readonly class="font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40">
+              </div>
+            </div>
+
+            <div id="blokUpdateOrderBerjalan" class="hidden rounded-2xl theme-elevated/60 border p-5 space-y-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Order Lama (Aktivitas Lanjutan)</p>
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Nomor Order <span class="req">*</span></label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="nomorOrder" list="listOrderAktif" placeholder="Ketik nomor order atau nama perusahaan..." autocomplete="off" class="flex-1">
+                  <button type="button"
+                          id="btnRefreshOrder"
+                          onclick="refreshOrderData(true)"
+                          title="Tarik ulang daftar Nomor Order & tahapan terbaru"
+                          class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold theme-card theme-text-primary border border-slate-300 dark:border-slate-600 hover:border-cyan-500 transition disabled:opacity-60">
+                    <i id="iconRefreshOrder" data-lucide="refresh-cw" class="w-4 h-4 text-cyan-600 dark:text-cyan-400"></i>
+                    <span id="labelRefreshOrder">Refresh Order</span>
+                  </button>
+                </div>
+                <datalist id="listOrderAktif"></datalist>
+                <p id="infoOrder" class="text-xs theme-text-muted mt-1">Memuat daftar order aktif...</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Kegiatan yang telah Dilakukan <span class="req">*</span></label>
+                <input type="text" id="kegiatanTelahDilakukan" readonly>
+              </div>
+
+              <div id="subProsesPeneraan" class="hidden space-y-1.5">
+                <label class="block text-sm font-semibold theme-text-secondary">Berapa Jumlah Lembar SKHP yang akan dibuat? <span class="req">*</span></label>
+                <input type="number" id="jumlahLembarSkhp" min="1">
+              </div>
+
+              <div id="subPenomoranSkhp" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-sm font-semibold theme-text-secondary">Nomor SKHP (Angka Urut) <span class="req">*</span></label>
+                  <input type="number" id="nomorSkhp" placeholder="Contoh: 86">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-sm font-semibold theme-text-secondary">Tanggal SKHP <span class="req">*</span></label>
+                  <input type="date" id="tanggalSkhp">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUKTI PELAKSANAAN KEGIATAN -->
+        <div id="subBuktiPelaksanaan" class="hidden rounded-2xl theme-elevated/60 border p-5 space-y-2">
+          <label class="block text-sm font-semibold theme-text-secondary">Bukti Pelaksanaan Kegiatan <span class="req">*</span></label>
+          <input type="file" id="fileBukti" accept="image/*,.pdf,.doc,.docx">
+          <p id="buktiHint" class="text-xs theme-text-muted mt-1">Wajib untuk Pengiriman SKHP (Selesai), Proses Peneraan, tahapan SKHP tertentu, dan Kegiatan Lain. File akan otomatis diunggah ke Google Drive dan link-nya tersimpan di sheet.</p>
+        </div>
+
+        <button type="submit"
+                id="btnSubmit"
+                class="w-full py-3 px-5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-500/20 transition active:scale-[0.99] disabled:opacity-60">
+          Kirim Data
+        </button>
+
+        <div id="statusMsg" class="hidden rounded-xl border p-3.5 text-sm font-medium space-y-2"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    let perusahaanMap = {};
+    let orderRowsByKey = {};
+    let isRefreshingOrder = false;
+
+    function getTimestampWIB(dateObj) {
+      const d = dateObj instanceof Date ? dateObj : new Date();
+      const parts = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      }).format(d);
+      return parts + ' WIB';
+    }
+
+    function getJamWIB(dateObj) {
+      const d = dateObj instanceof Date ? dateObj : new Date();
+      return new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      }).format(d);
+    }
+
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      if (mode === 'dark') {
+        root.classList.remove('light');
+        root.classList.add('dark');
+        if (label) label.textContent = 'Light Mode';
+        if (icon) icon.setAttribute('data-lucide', 'sun');
+      } else {
+        root.classList.remove('dark');
+        root.classList.add('light');
+        if (label) label.textContent = 'Dark Mode';
+        if (icon) icon.setAttribute('data-lucide', 'moon');
+      }
+      try { localStorage.setItem('metro_theme', mode); } catch (e) {}
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('metro_theme') || 'light'; } catch (e) {}
+      applyTheme(saved);
+    })();
+
+    function terapkanDataInit(res, options) {
+      const opts = options || {};
+      const preserveOrder = Boolean(opts.preserveOrder);
+      const currentOrderVal = preserveOrder ? document.getElementById('nomorOrder').value : '';
+      const currentOrderAkhirVal = preserveOrder ? document.getElementById('nomorOrderAkhir').value : '';
+
+      const selPetugas = document.getElementById('namaPetugas');
+      const prevPetugas = selPetugas.value;
+      selPetugas.innerHTML = '<option value="">-- Pilih Nama Petugas --</option>';
+      (res.daftarPetugas || []).forEach(nama => {
+        const opt = document.createElement('option');
+        opt.value = nama; opt.textContent = nama;
+        selPetugas.appendChild(opt);
+      });
+      if (prevPetugas) selPetugas.value = prevPetugas;
+
+      const selPenera = document.getElementById('namaPenera');
+      const prevPenera = selPenera.value;
+      selPenera.innerHTML = '<option value="">-- Pilih Penera --</option>';
+      (res.daftarPenera || []).forEach(nama => {
+        const opt = document.createElement('option');
+        opt.value = nama; opt.textContent = nama;
+        selPenera.appendChild(opt);
+      });
+      if (prevPenera) selPenera.value = prevPenera;
+
+      const dlPerusahaan = document.getElementById('listPerusahaan');
+      dlPerusahaan.innerHTML = '';
+      perusahaanMap = {};
+      (res.perusahaan || []).forEach(item => {
+        perusahaanMap[item.nama.toUpperCase()] = item.alamat;
+        const opt = document.createElement('option');
+        opt.value = item.nama;
+        dlPerusahaan.appendChild(opt);
+      });
+      document.getElementById('infoPerusahaan').textContent =
+        'Tersedia ' + (res.perusahaan || []).length + ' perusahaan. Ketik untuk mencari.';
+
+      const dlOrder = document.getElementById('listOrderAktif');
+      dlOrder.innerHTML = '';
+      orderRowsByKey = {};
+      const seenNomor = new Set();
+
+      (res.orderAktif || []).forEach(item => {
+        const nomor = String(item.nomor || '').trim();
+        const kegiatan = String(item.kegiatan || '').trim();
+        const row = item.row;
+        if (!nomor) return;
+        const key = nomor.toUpperCase();
+        if (!orderRowsByKey[key]) orderRowsByKey[key] = [];
+        orderRowsByKey[key].push({ row, nomor, kegiatan });
+        if (!seenNomor.has(key)) {
+          seenNomor.add(key);
+          const opt = document.createElement('option');
+          opt.value = nomor;
+          dlOrder.appendChild(opt);
+        }
+      });
+
+      const jamWib = getJamWIB(new Date());
+      document.getElementById('infoOrder').textContent =
+        (seenNomor.size > 0 ? 'Tersedia ' + seenNomor.size + ' order aktif.' : 'Ketik Nomor Order secara manual.') +
+        ' (Update: ' + jamWib + ' WIB)';
+
+      const labelAkhir = document.getElementById('labelOrderAkhir');
+      if (labelAkhir && res.labelTahapanAkhir) {
+        labelAkhir.innerHTML = res.labelTahapanAkhir + ' <span class="req">*</span>';
+      }
+
+      const dlAkhir = document.getElementById('listOrderAkhir');
+      if (dlAkhir) {
+        dlAkhir.innerHTML = '';
+        const seenAkhir = new Set();
+        (res.orderAkhir || []).forEach(item => {
+          const nomor = String(item.nomor || '').trim();
+          if (!nomor) return;
+          const key = nomor.toUpperCase();
+          if (!seenAkhir.has(key)) {
+            seenAkhir.add(key);
+            const opt = document.createElement('option');
+            opt.value = nomor;
+            dlAkhir.appendChild(opt);
+          }
+        });
+        const infoAkhir = document.getElementById('infoOrderAkhir');
+        if (infoAkhir) {
+          infoAkhir.textContent =
+            (seenAkhir.size > 0 ? 'Tersedia ' + seenAkhir.size + ' order.' : 'Belum ada data order.') +
+            ' (Update: ' + jamWib + ' WIB)';
+        }
+      }
+
+      if (preserveOrder && currentOrderVal) document.getElementById('nomorOrder').value = currentOrderVal;
+      if (preserveOrder && currentOrderAkhirVal) document.getElementById('nomorOrderAkhir').value = currentOrderAkhirVal;
+
+      document.getElementById('statusTahapanAkhir').value = 'Pengiriman / Pengambilan SKHP';
+      sinkronkanKegiatanDenganOrder();
+    }
+
+    function muatDataAwal() {
+      google.script.run
+        .withSuccessHandler(res => terapkanDataInit(res, { preserveOrder: false }))
+        .getFormDataInit();
+    }
+
+    function setRefreshOrderState(loading) {
+      isRefreshingOrder = loading;
+      const btn = document.getElementById('btnRefreshOrder');
+      const label = document.getElementById('labelRefreshOrder');
+      const icon = document.getElementById('iconRefreshOrder');
+      if (btn) btn.disabled = loading;
+      if (label) label.textContent = loading ? 'Memuat...' : 'Refresh Order';
+      if (icon) icon.classList.toggle('animate-spin', loading);
+    }
+
+    function refreshOrderData(isManual) {
+      if (isRefreshingOrder) return;
+      setRefreshOrderState(true);
+
+      google.script.run
+        .withSuccessHandler(res => {
+          terapkanDataInit(res, { preserveOrder: true });
+          setRefreshOrderState(false);
+          if (window.lucide) lucide.createIcons();
+          if (isManual) showStatus('ok', 'Daftar Nomor Order & tahapan berhasil diperbarui (' + getJamWIB(new Date()) + ' WIB).');
+        })
+        .withFailureHandler(err => {
+          setRefreshOrderState(false);
+          if (window.lucide) lucide.createIcons();
+          if (isManual) showStatus('err', 'Gagal me-refresh order: ' + (err.message || err));
+        })
+        .getFormDataInit();
+    }
+
+    function sinkronkanKegiatanDenganOrder() {
+      const inputOrder = document.getElementById('nomorOrder').value.trim();
+      const key = inputOrder.toUpperCase();
+      const fieldTahap = document.getElementById('kegiatanTelahDilakukan');
+      const matches = orderRowsByKey[key] || [];
+      fieldTahap.value = matches.length === 0 ? '' : matches[0].kegiatan;
+      aturSubTahapan();
+    }
+
+    window.onload = function() {
+      if (window.lucide) lucide.createIcons();
+      muatDataAwal();
+    };
+
+    document.getElementById('namaPelakuUsahaMaster').addEventListener('input', function() {
+      if (document.getElementById('togglePerusahaanBaru').checked) return;
+      const key = this.value.trim().toUpperCase();
+      if (perusahaanMap[key] !== undefined) {
+        document.getElementById('alamatPelakuUsaha').value = perusahaanMap[key];
+      }
+    });
+
+    document.getElementById('nomorOrder').addEventListener('input', sinkronkanKegiatanDenganOrder);
+    document.getElementById('nomorOrder').addEventListener('change', sinkronkanKegiatanDenganOrder);
+
+    function getSelectedJenisKegiatan() {
+      const checked = document.querySelector('input[name="jenisKegiatanRadio"]:checked');
+      if (!checked) return '';
+      if (checked.value === '__OTHER__') return document.getElementById('jenisKegiatanOther').value.trim();
+      return checked.value;
+    }
+
+    function aturJenisKegiatanNonOrder() {
+      const isNonOrder = !document.getElementById('blokNonOrder').classList.contains('hidden');
+      const checked = document.querySelector('input[name="jenisKegiatanRadio"]:checked');
+      const wrapOther = document.getElementById('wrapJenisKegiatanOther');
+      const inputOther = document.getElementById('jenisKegiatanOther');
+      const blokSuhu = document.getElementById('blokSuhuLab');
+      const labStandar = document.getElementById('labStandar');
+      const suhuLab = document.getElementById('suhuLab');
+      const kelembabanLab = document.getElementById('kelembabanLab');
+
+      const isOther = Boolean(checked && checked.value === '__OTHER__');
+      const isSuhuLab = Boolean(checked && checked.value === 'Mengecek Suhu Laboratorium Alat Standar');
+
+      wrapOther.classList.toggle('hidden', !isOther);
+      inputOther.required = isNonOrder && isOther;
+      if (!isOther) inputOther.value = '';
+
+      blokSuhu.classList.toggle('hidden', !isSuhuLab);
+      labStandar.required = isNonOrder && isSuhuLab;
+      suhuLab.required = isNonOrder && isSuhuLab;
+      kelembabanLab.required = isNonOrder && isSuhuLab;
+      if (!isSuhuLab) {
+        labStandar.value = ''; suhuLab.value = ''; kelembabanLab.value = '';
+      }
+    }
+
+    function aturModePerusahaan() {
+      const isBaru = document.getElementById('togglePerusahaanBaru').checked;
+      const wrapMaster = document.getElementById('wrapMasterPerusahaan');
+      const wrapManual = document.getElementById('wrapManualPerusahaan');
+      const inputMaster = document.getElementById('namaPelakuUsahaMaster');
+      const inputManual = document.getElementById('namaPelakuUsahaManual');
+      const alamat = document.getElementById('alamatPelakuUsaha');
+      const isOrderBaru = document.getElementById('jenisOrder').value === 'Order baru (Penerbitan SPT)';
+
+      if (isBaru) {
+        wrapMaster.classList.add('hidden');
+        wrapManual.classList.remove('hidden');
+        inputMaster.required = false;
+        inputManual.required = isOrderBaru;
+        inputMaster.value = '';
+        alamat.value = '';
+        alamat.placeholder = 'Ketik alamat / lokasi kegiatan perusahaan baru...';
+      } else {
+        wrapMaster.classList.remove('hidden');
+        wrapManual.classList.add('hidden');
+        inputManual.required = false;
+        inputMaster.required = isOrderBaru;
+        inputManual.value = '';
+        alamat.placeholder = 'Otomatis terisi alamat saat nama perusahaan dipilih (tetap bisa diedit)';
+      }
+    }
+
+    function aturCabangUtama() {
+      const keg = document.getElementById('kegiatanDilakukan').value;
+      const blokTera = document.getElementById('blokPelayananTera');
+      const blokNon = document.getElementById('blokNonOrder');
+      const jenisOrderSelect = document.getElementById('jenisOrder');
+      const radios = document.querySelectorAll('input[name="jenisKegiatanRadio"]');
+      const lokasiNon = document.getElementById('lokasiNonOrder');
+      const waktuNon = document.getElementById('waktuDilakukannyaKegiatan');
+      const subBukti = document.getElementById('subBuktiPelaksanaan');
+      const fileBukti = document.getElementById('fileBukti');
+
+      if (keg.startsWith('Pelayanan Tera')) {
+        blokTera.classList.remove('hidden');
+        blokNon.classList.add('hidden');
+        jenisOrderSelect.required = true;
+        radios.forEach(r => r.required = false);
+        ['jenisKegiatanOther', 'labStandar', 'suhuLab', 'kelembabanLab'].forEach(id => document.getElementById(id).required = false);
+        lokasiNon.required = false;
+        waktuNon.required = false;
+        aturCabangJenisOrder();
+      } else if (keg !== '') {
+        blokTera.classList.add('hidden');
+        blokNon.classList.remove('hidden');
+        jenisOrderSelect.required = false;
+        jenisOrderSelect.value = '';
+        aturCabangJenisOrder();
+        radios.forEach(r => r.required = true);
+        lokasiNon.required = true;
+        waktuNon.required = true;
+        aturJenisKegiatanNonOrder();
+        subBukti.classList.remove('hidden');
+        fileBukti.required = true;
+      } else {
+        blokTera.classList.add('hidden');
+        blokNon.classList.add('hidden');
+        jenisOrderSelect.required = false;
+        radios.forEach(r => r.required = false);
+        ['jenisKegiatanOther', 'labStandar', 'suhuLab', 'kelembabanLab'].forEach(id => document.getElementById(id).required = false);
+        lokasiNon.required = false;
+        waktuNon.required = false;
+        subBukti.classList.add('hidden');
+        fileBukti.required = false;
+      }
+    }
+
+    function aturCabangJenisOrder() {
+      const jenisOrder = document.getElementById('jenisOrder').value;
+      const blokYa = document.getElementById('blokSptYa');
+      const blokTidak = document.getElementById('blokSptTidak');
+      const blokAkhir = document.getElementById('blokTahapanAkhir');
+      const blokBerjalan = document.getElementById('blokUpdateOrderBerjalan');
+      const subBukti = document.getElementById('subBuktiPelaksanaan');
+      const fileBukti = document.getElementById('fileBukti');
+
+      ['namaPelakuUsahaMaster', 'namaPelakuUsahaManual', 'noOrder', 'tanggalPeneraan', 'namaPenera', 'nomorOrderAkhir', 'nomorOrder', 'kegiatanTelahDilakukan']
+        .forEach(id => document.getElementById(id).required = false);
+
+      if (jenisOrder === 'Order baru (Penerbitan SPT)') {
+        blokYa.classList.remove('hidden');
+        blokTidak.classList.add('hidden');
+        blokAkhir.classList.add('hidden');
+        blokBerjalan.classList.add('hidden');
+        const isBaru = document.getElementById('togglePerusahaanBaru').checked;
+        document.getElementById(isBaru ? 'namaPelakuUsahaManual' : 'namaPelakuUsahaMaster').required = true;
+        ['noOrder', 'tanggalPeneraan', 'namaPenera'].forEach(id => document.getElementById(id).required = true);
+        subBukti.classList.add('hidden');
+        fileBukti.required = false;
+      } else if (jenisOrder === 'Pengiriman SKHP (Selesai)') {
+        blokYa.classList.add('hidden');
+        blokTidak.classList.remove('hidden');
+        blokAkhir.classList.remove('hidden');
+        blokBerjalan.classList.add('hidden');
+        document.getElementById('statusTahapanAkhir').value = 'Pengiriman / Pengambilan SKHP';
+        document.getElementById('nomorOrderAkhir').required = true;
+        subBukti.classList.remove('hidden');
+        fileBukti.required = true;
+      } else if (jenisOrder === 'Order Lama (Aktivitas Lanjutan)') {
+        blokYa.classList.add('hidden');
+        blokTidak.classList.remove('hidden');
+        blokAkhir.classList.add('hidden');
+        blokBerjalan.classList.remove('hidden');
+        document.getElementById('nomorOrder').required = true;
+        document.getElementById('kegiatanTelahDilakukan').required = true;
+        aturSubTahapan();
+      } else {
+        blokYa.classList.add('hidden');
+        blokTidak.classList.add('hidden');
+        blokAkhir.classList.add('hidden');
+        blokBerjalan.classList.add('hidden');
+        subBukti.classList.add('hidden');
+        fileBukti.required = false;
+      }
+    }
+
+    function normalisasiTahap(val) {
+      return String(val || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function aturSubTahapan() {
+      const tahapNorm = normalisasiTahap(document.getElementById('kegiatanTelahDilakukan').value);
+      const subPeneraan = document.getElementById('subProsesPeneraan');
+      const subSkhp = document.getElementById('subPenomoranSkhp');
+      const subBukti = document.getElementById('subBuktiPelaksanaan');
+      const fileBukti = document.getElementById('fileBukti');
+
+      document.getElementById('jumlahLembarSkhp').required = false;
+      document.getElementById('nomorSkhp').required = false;
+      document.getElementById('tanggalSkhp').required = false;
+      fileBukti.required = false;
+
+      subPeneraan.classList.add('hidden');
+      subSkhp.classList.add('hidden');
+      subBukti.classList.add('hidden');
+
+      if (tahapNorm === 'proses peneraan') {
+        subPeneraan.classList.remove('hidden');
+        document.getElementById('jumlahLembarSkhp').required = true;
+        subBukti.classList.remove('hidden');
+        fileBukti.required = true;
+      } else if (tahapNorm === 'penomoran skhp') {
+        subSkhp.classList.remove('hidden');
+        document.getElementById('nomorSkhp').required = true;
+        document.getElementById('tanggalSkhp').required = true;
+      } else if (
+        tahapNorm === 'penandatanganan skhp' ||
+        tahapNorm === 'pengarsipan skhp' ||
+        tahapNorm.startsWith('pengiriman/ pengambilan sk') ||
+        tahapNorm.startsWith('pengiriman / pengambilan sk')
+      ) {
+        subBukti.classList.remove('hidden');
+        fileBukti.required = true;
+      }
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, mimeType: file.type, base64: reader.result.split(',')[1] });
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showStatus(type, msg, pdfUrl) {
+      const box = document.getElementById('statusMsg');
+      box.className = 'rounded-xl border p-3.5 text-sm font-medium space-y-2 ' + (
+        type === 'ok'
+          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+          : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40'
+      );
+      box.innerHTML = '';
+
+      const textEl = document.createElement('div');
+      textEl.textContent = msg;
+      box.appendChild(textEl);
+
+      if (pdfUrl) {
+        const linkEl = document.createElement('a');
+        linkEl.href = pdfUrl;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener noreferrer';
+        linkEl.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition';
+        linkEl.textContent = 'Buka PDF Lembar Kendali';
+        box.appendChild(linkEl);
+      }
+
+      box.classList.remove('hidden');
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const statusBox = document.getElementById('statusMsg');
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      statusBox.classList.add('hidden');
+
+      try {
+        const keg = document.getElementById('kegiatanDilakukan').value;
+        const jenisOrder = document.getElementById('jenisOrder').value;
+        const isOrderBaru = (jenisOrder === 'Order baru (Penerbitan SPT)');
+        const isUpdateTahapanAkhir = (jenisOrder === 'Pengiriman SKHP (Selesai)');
+        const spt = isOrderBaru ? 'Ya' : (keg.startsWith('Pelayanan Tera') ? 'Tidak' : '');
+        const tahapAkhir = isUpdateTahapanAkhir ? 'Ya' : (jenisOrder === 'Order Lama (Aktivitas Lanjutan)' ? 'Tidak' : '');
+
+        const isNonOrder = !isUpdateTahapanAkhir && !keg.startsWith('Pelayanan Tera') && keg !== '';
+        let jenisKegiatan = isNonOrder ? getSelectedJenisKegiatan() : '';
+
+        if (isNonOrder && !jenisKegiatan) {
+          throw new Error('Pilih Jenis Kegiatan (atau isi kolom Other) untuk Kegiatan Lain.');
+        }
+
+        const labStandar = document.getElementById('labStandar').value;
+        const suhuLab = document.getElementById('suhuLab').value.trim();
+        const kelembabanLab = document.getElementById('kelembabanLab').value.trim();
+
+        if (isNonOrder && jenisKegiatan === 'Mengecek Suhu Laboratorium Alat Standar') {
+          if (!labStandar || !suhuLab || !kelembabanLab) {
+            throw new Error('Lengkapi Laboratorium, Suhu, dan Kelembaban.');
+          }
+          jenisKegiatan = `${jenisKegiatan} (${labStandar} | Suhu: ${suhuLab} | Kelembaban: ${kelembabanLab})`;
+        }
+
+        const isPerusahaanBaru = document.getElementById('togglePerusahaanBaru').checked;
+        const simpanKeMaster = document.getElementById('simpanKeMaster').checked;
+
+        const namaPelakuUsaha = isOrderBaru
+          ? (isPerusahaanBaru ? document.getElementById('namaPelakuUsahaManual').value.trim() : document.getElementById('namaPelakuUsahaMaster').value.trim())
+          : '';
+
+        const lokasi = isOrderBaru
+          ? document.getElementById('alamatPelakuUsaha').value.trim()
+          : document.getElementById('lokasiNonOrder').value.trim();
+
+        let fileBuktiObj = null;
+        const fileInput = document.getElementById('fileBukti');
+        const subBuktiTerlihat = !document.getElementById('subBuktiPelaksanaan').classList.contains('hidden');
+        if (subBuktiTerlihat) {
+          if (!fileInput || fileInput.files.length === 0) throw new Error('Bukti Pelaksanaan Kegiatan wajib diunggah.');
+          fileBuktiObj = await readFileAsBase64(fileInput.files[0]);
+        }
+
+        const payload = {
+          timestampWIB: getTimestampWIB(new Date()),
+          timezone: 'Asia/Jakarta',
+          namaPetugas: document.getElementById('namaPetugas').value,
+          kegiatanDilakukan: keg,
+          jenisOrder: jenisOrder,
+          penerbitanSpt: spt,
+          tahapanOrderAkhir: tahapAkhir,
+          isUpdateTahapanAkhir: isUpdateTahapanAkhir,
+          nomorOrderAkhir: isUpdateTahapanAkhir ? document.getElementById('nomorOrderAkhir').value.trim() : '',
+          nomorOrder: (spt === 'Tidak' && !isUpdateTahapanAkhir) ? document.getElementById('nomorOrder').value : '',
+          kegiatanTelahDilakukan: (spt === 'Tidak' && !isUpdateTahapanAkhir) ? document.getElementById('kegiatanTelahDilakukan').value : '',
+          nomorSkhp: (spt === 'Tidak' && !isUpdateTahapanAkhir) ? document.getElementById('nomorSkhp').value : '',
+          tanggalSkhp: (spt === 'Tidak' && !isUpdateTahapanAkhir) ? document.getElementById('tanggalSkhp').value : '',
+          tanggalPeneraan: isOrderBaru ? document.getElementById('tanggalPeneraan').value : '',
+          jamPengSptAn: isOrderBaru ? document.getElementById('jamPengSptAn').value : '',
+          jenisKegiatan: jenisKegiatan,
+          labStandar: labStandar,
+          suhuLab: suhuLab,
+          kelembabanLab: kelembabanLab,
+          namaKegiatanLokasi: lokasi,
+          waktuDilakukannyaKegiatan: document.getElementById('waktuDilakukannyaKegiatan').value,
+          jumlahLembarSkhp: (spt === 'Tidak' && !isUpdateTahapanAkhir) ? document.getElementById('jumlahLembarSkhp').value : '',
+          buktiPelaksanaan: '',
+          fileBukti: fileBuktiObj,
+          namaPelakuUsaha: namaPelakuUsaha,
+          isPerusahaanBaru: isPerusahaanBaru,
+          simpanKeMaster: simpanKeMaster,
+          noOrder: isOrderBaru ? document.getElementById('noOrder').value : '',
+          namaPenera: isOrderBaru ? document.getElementById('namaPenera').value : ''
+        };
+
+        google.script.run
+          .withSuccessHandler(res => {
+            btn.disabled = false;
+            btn.textContent = 'Kirim Data';
+            showStatus('ok', res.message, res.pdfUrl);
+            document.getElementById('serviceForm').reset();
+            document.getElementById('statusTahapanAkhir').value = 'Pengiriman / Pengambilan SKHP';
+            aturJenisKegiatanNonOrder();
+            aturModePerusahaan();
+            aturCabangUtama();
+            aturCabangJenisOrder();
+            sinkronkanKegiatanDenganOrder();
+            refreshOrderData(false);
+          })
+          .withFailureHandler(err => {
+            btn.disabled = false;
+            btn.textContent = 'Kirim Data';
+            showStatus('err', 'Gagal menyimpan: ' + err.message);
+          })
+          .simpanDataForm(payload);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Data';
+        showStatus('err', 'Gagal memproses: ' + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
